@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>PetTogether</title>
+  <!-- GitHub Pages liefert diese Seite für jede unbekannte Adresse aus, auch /post/… und /user/…. Pfade müssen deshalb absolut sein. -->
+  <link rel="stylesheet" href="/styles.css" />
+  <style>[hidden] { display: none !important; } #hint { margin-top: 12px; }</style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-badge">🐾</span>
+        <span>PetTogether</span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <a href="/index.html">Support</a>
+        <a href="/privacy.html">Datenschutz</a>
+        <a href="/terms.html">Nutzungsbedingungen</a>
+        <a href="/delete-account.html">Konto löschen</a>
+        <a href="/imprint.html">Impressum</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 id="title">Seite nicht gefunden</h1>
+      <p id="text">Diese Adresse gibt es auf pettogether.info nicht.</p>
+      <a class="btn" id="open-app" hidden>In der App öffnen</a>
+      <p id="hint" hidden>Der Button funktioniert nur, wenn PetTogether auf diesem Gerät installiert ist.</p>
+      <p><a href="/index.html">Mehr über PetTogether</a></p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var title = document.getElementById("title");
+      var text = document.getElementById("text");
+      var post = location.pathname.match(/^\/post\/([0-9a-f-]{36})\/?$/i);
+
+      if (post) {
+        title.textContent = "Jemand hat einen Beitrag mit dir geteilt";
+        text.textContent = "Beiträge kannst du in der PetTogether App ansehen.";
+        var button = document.getElementById("open-app");
+        button.href = "mypetapp://post/" + post[1];
+        button.hidden = false;
+        document.getElementById("hint").hidden = false;
+      } else if (/^\/user\/[^/]+\/?$/.test(location.pathname)) {
+        title.textContent = "Jemand hat ein Profil mit dir geteilt";
+        text.textContent = "Profile kannst du in der PetTogether App ansehen. Suche dort nach dem Benutzernamen.";
+      }
+    })();
+  </script>
+</body>
+</html>
