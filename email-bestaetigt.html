@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>E-Mail bestätigen – PetTogether</title>
+  <!-- Ziel des Links aus der Bestätigungs-E-Mail (EMAIL_CONFIRMED_URL in der App) -->
+  <script>
+    // Die Adresse enthält Anmeldedaten. Sie werden hier nicht gebraucht und sofort entfernt.
+    var params = new URLSearchParams(location.hash.slice(1));
+    history.replaceState(null, "", location.pathname);
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>[hidden] { display: none !important; } #hint { margin-top: 12px; }</style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">🐾</span>
+        <span>PetTogether</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 id="title">E-Mail bestätigen</h1>
+      <p id="text">Öffne den Link aus unserer E-Mail, um deine Adresse zu bestätigen.</p>
+      <a class="btn" id="open-app" href="mypetapp://auth/login" hidden>Zur Anmeldung in der App</a>
+      <p id="hint" hidden>Der Button funktioniert nur, wenn PetTogether auf diesem Gerät installiert ist.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var failed = params.has("error") || params.has("error_code");
+      if (!failed && !params.has("access_token")) return;
+      document.getElementById("title").textContent = failed
+        ? "Dieser Link ist nicht mehr gültig"
+        : "Deine E-Mail-Adresse ist bestätigt";
+      document.getElementById("text").textContent = failed
+        ? "Vielleicht hast du deine Adresse schon bestätigt. Melde dich in der App an. Falls das nicht klappt, kannst du dir dort eine neue E-Mail schicken lassen."
+        : "Willkommen bei PetTogether! Du kannst dich jetzt in der App anmelden.";
+      document.getElementById("open-app").hidden = false;
+      document.getElementById("hint").hidden = false;
+    })();
+  </script>
+</body>
+</html>
