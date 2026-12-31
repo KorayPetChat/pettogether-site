@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
   <title>PetTogether</title>
-  <!-- GitHub Pages liefert diese Seite für jede unbekannte Adresse aus, auch /post/… und /user/…. Pfade müssen deshalb absolut sein. -->
+  <!-- GitHub Pages liefert diese Seite für jede unbekannte Adresse aus, auch geteilte Links wie /post/… und /meetup/…. Pfade müssen deshalb absolut sein. -->
   <link rel="stylesheet" href="/styles.css" />
   <style>[hidden] { display: none !important; } #hint { margin-top: 12px; }</style>
 </head>
@@ -40,13 +40,22 @@
     (function () {
       var title = document.getElementById("title");
       var text = document.getElementById("text");
-      var post = location.pathname.match(/^\/post\/([0-9a-f-]{36})\/?$/i);
+      // Seiten der App, die sich über einen Link öffnen lassen
+      var pages = {
+        "post": ["Jemand hat einen Beitrag mit dir geteilt", "Beiträge kannst du in der PetTogether App ansehen."],
+        "meetup": ["Du bist zu einem Treffen eingeladen", "In der PetTogether App siehst du, wann und wo es losgeht, und kannst zusagen."],
+        "group/event": ["Du bist zu einem Treffen eingeladen", "In der PetTogether App siehst du, wann und wo es losgeht, und kannst zusagen."],
+        "group": ["Du bist in eine Gruppe eingeladen", "In der PetTogether App kannst du die Gruppe ansehen und beitreten."],
+        "missing": ["Ein Tier wird vermisst", "In der PetTogether App siehst du die Meldung und kannst schreiben, wenn du das Tier gesehen hast."]
+      };
+      var shared = location.pathname.match(/^\/(post|meetup|group\/event|group|missing)\/([0-9a-f-]{36})\/?$/i);
 
-      if (post) {
-        title.textContent = "Jemand hat einen Beitrag mit dir geteilt";
-        text.textContent = "Beiträge kannst du in der PetTogether App ansehen.";
+      if (shared) {
+        var page = shared[1].toLowerCase();
+        title.textContent = pages[page][0];
+        text.textContent = pages[page][1];
         var button = document.getElementById("open-app");
-        button.href = "mypetapp://post/" + post[1];
+        button.href = "mypetapp://" + page + "/" + shared[2];
         button.hidden = false;
         document.getElementById("hint").hidden = false;
       } else if (/^\/user\/[^/]+\/?$/.test(location.pathname)) {
